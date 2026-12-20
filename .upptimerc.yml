@@ -1,31 +1,41 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+owner: Tsworldtech
+repo: flux-status
+
+secrets:
+  - HEALTH_CHECK_TOKEN
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: License key service
+    url: https://tsworldtechflux.dev/api/health/keys
+    headers:
+      - "X-Health-Token: $HEALTH_CHECK_TOKEN"
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 3000
+
+  - name: Developer Portal
+    url: https://tsworldtechflux.dev/portal
+    expectedStatusCodes:
+      - 200
+      - 307
+      - 308
+    maxResponseTime: 5000
+
+  - name: Documentation
+    url: https://tsworldtechflux.dev/docs
+    maxResponseTime: 5000
+
+  - name: Website
+    url: https://tsworldtechflux.dev
+    maxResponseTime: 5000
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  cname: status.tsworldtechflux.dev
+  name: Flux Status
+  introTitle: "**Flux** service status"
+  introMessage: Apps that already have their key keep working until it expires. New installs, new domains and renewals need the license key service.
   navbar:
     - title: Status
       href: /
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
-
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+    - title: Flux
+      href: https://tsworldtechflux.dev
