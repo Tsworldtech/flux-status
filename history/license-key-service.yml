@@ -1,7 +1,7 @@
 url: https://tsworldtechflux.dev/api/health/keys
 status: down
-code: 500
-responseTime: 216
-lastUpdated: 2026-12-20T11:40:16.587Z
+code: 401
+responseTime: 117
+lastUpdated: 2026-12-20T18:18:15.078Z
 startTime: 2026-12-20T11:40:03.936Z
 generator: Upptime <https://github.com/upptime/upptime>
