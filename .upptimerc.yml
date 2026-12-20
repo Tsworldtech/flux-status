@@ -4,6 +4,9 @@ repo: flux-status
 secrets:
   - HEALTH_CHECK_TOKEN
 
+workflowSchedule:
+  uptime: "*/15 * * * *"
+
 sites:
   - name: License key service
     url: https://tsworldtechflux.dev/api/health/keys
